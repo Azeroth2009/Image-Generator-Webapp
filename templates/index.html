@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Image Generator</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='/css/styles.css') }}">
+  </head>
+  <body>
+      <div class="content">
+      <form action="image_generator" method="post">
+      <textarea name="pmt" placeholder="Enter the Prompt Here...."></textarea>
+      <br>
+      <div class="fancy">
+      <button type="submit">GENERATE</button>
+      </div>
+      </form>
+      {% if image_path %}
+      <div class="container">
+          <div class="border-beam"></div>
+          <div class="image-wrapper">  
+              <img src={{ image_path }} height="350" width="350">
+          </div>
+      </div>
+      {% endif %}
+      </div>
+      <script src="script.js"></script>
+  </body>
+</html>
